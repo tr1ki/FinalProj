@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Bobo Pizza</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- jQuery CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!-- Header with Flexbox Navigation -->
+    <header class="header">
+        <div class="logo">
+            <h1>🍕 Bobo Pizza</h1>
+        </div>
+        <button class="hamburger-menu" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+            <a href="profile.html" class="nav-link profile-link" style="display: none;">Profile</a>
+            <button class="auth-button signup-btn" style="display: inline-block; background: #4CAF50; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Sign Up</button>
+            <button class="auth-button login-btn" style="display: inline-block; background: #2196F3; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Log In</button>
+            <button class="auth-button logout-btn" style="display: none; background: #f44336; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Log Out</button>
+            <label class="theme-toggle-wrapper" aria-label="Toggle theme">
+                <input type="checkbox" class="theme-toggle-checkbox" aria-label="Theme toggle">
+                <span class="theme-toggle-slider">
+                    <span class="theme-toggle-icon theme-toggle-sun">☀️</span>
+                    <span class="theme-toggle-icon theme-toggle-moon">🌙</span>
+                </span>
+            </label>
+            <button class="cart-button" aria-label="Shopping cart">
+                🛒 Cart <span class="cart-count" style="display: none;">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <div class="main-grid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Contact Info</h3>
+            <ul>
+                <li><a href="#Contact-Us">📝 Contact Us</a></li>
+                <li><a href="#contact-form">📝 Contact Form</a></li>
+                <li><a href="#map">📍 Find Us</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h2 id="Contact-Us">Contact Us</h2>
+            
+            <!-- Contact Cards with Flexbox -->
+            <section class="contact-cards">
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-icon">📍</div>
+                        <h3>Address</h3>
+                        <p>123 Pizza Street<br>Food City, FC 12345</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📞</div>
+                        <h3>Phone</h3>
+                        <p>8 777 009 09 09</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>bobopizza@gmail.com</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🕒</div>
+                        <h3>Hours</h3>
+                        <p>Mon-Sun: 11:00 AM - 11:00 PM</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Form -->
+            <section id="contact-form" class="contact-form-section">
+                <h3>Send us a Message</h3>
+                <form class="contact-form" action="#" method="POST" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" class="form-input">
+                            <option value="">Select a subject</option>
+                            <option value="order">Order Inquiry</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" class="form-input" rows="5" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="cta-button">Send Message</button>
+                </form>
+            </section>
+
+            <!-- Map Section -->
+            <section id="map" class="map-section">
+                <h3>Find Us</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps?q=Dodo%20Pizza%20Kabanbay%20Batyr%2062%2C%20Astana&output=embed"
+                        width="100%"
+                        height="300"
+                        style="border:0; border-radius: 10px;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Bobo Pizza</h3>
+                <p>Delicious pizza fast delivery</p>
+            </div>
+            <div id="order-status" style="font-family: sans-serif; font-size: 18px; text-align: center; padding: 10px;">
+                <span id="time"></span><br>
+                <span id="status"></span>
+            </div>
+
+            <script>
+                function updateAstanaTime() {
+                    const timeElement = document.getElementById("time");
+                    const statusElement = document.getElementById("status");
+
+                    // Get current time in Astana
+                    const now = new Date();
+                    const astanaTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Almaty" }));
+
+                    const hours = astanaTime.getHours().toString().padStart(2, '0');
+                    const minutes = astanaTime.getMinutes().toString().padStart(2, '0');
+                    const seconds = astanaTime.getSeconds().toString().padStart(2, '0');
+
+                    timeElement.textContent = `Current time in Astana: ${hours}:${minutes}:${seconds}`;
+
+                    // Show order availability message
+                    if (hours >= 8 && hours < 20) {
+                        statusElement.textContent = "🟢 We’re ready to take your order!";
+                        statusElement.style.color = "green";
+                    } else {
+                        statusElement.textContent = "🔴 Unfortunately, we can’t take orders right now.";
+                        statusElement.style.color = "red";
+                    }
+                }
+
+                // Update every second
+                setInterval(updateAstanaTime, 1000);
+
+                // Run immediately on load
+                updateAstanaTime();
+            </script>
+            <div class="footer-section">
+                <h3>Team Member</h3>
+                <p>Balakarev Sergey</p>
+                <p>Urynbassar Mansur</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📞 <a href="tel:+77770090909" style="color: inherit; text-decoration: underline;">8 777 009 09 09</a></p>
+                <p>📧 <a href="mailto:bobopizza@gmail.com" style="color: inherit; text-decoration: underline;">bobopizza@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bobo Pizza</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer (shared) -->
+    <div class="cart-drawer" id="cart-drawer" aria-hidden="true">
+        <div class="cart-drawer-header">
+            <div style="font-weight:700">Your Cart</div>
+            <button class="cart-close" aria-label="Close cart" style="background:none;border:none;font-size:1.2rem;cursor:pointer">✕</button>
+        </div>
+        <div class="cart-drawer-body">
+            <div id="cart-items"></div>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="checkout-summary"><span>Subtotal</span><span class="cart-subtotal">$0.00</span></div>
+            <div class="cart-drawer-actions">
+                <button class="continue-button" id="continue-shopping">Continue Shopping</button>
+                <button class="checkout-button" id="checkout-button">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla core modules -->
+    <script src="assets/js/core-utils.js"></script>
+    <script src="assets/js/core-theme.js"></script>
+    <script src="assets/js/core-gallery.js"></script>
+    <script src="assets/js/core-menu.js"></script>
+    <script src="assets/js/core-accessibility.js"></script>
+    <script src="assets/js/core-contact.js"></script>
+    <script src="assets/js/core-data.js"></script>
+    <script src="assets/js/core-auth.js"></script>
+    <script src="assets/js/core-profile.js"></script>
+    <script src="assets/js/core-form-validation.js"></script>
+    <script src="assets/js/core-api.js"></script>
+    <script src="assets/js/core-init.js"></script>
+
+    <!-- jQuery features -->
+    <script src="assets/js/jquery-search.js"></script>
+    <script src="assets/js/jquery-ux.js"></script>
+    <script src="assets/js/jquery-clipboard-lazy.js"></script>
+    <script src="assets/js/jquery-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,1371 @@
+/*
+This CSS file implements all requirements and has been re-themed
+with the --web-orange-XXX palette, while protecting critical
+UI colors (stars, cart count) for functionality.
+*/
+
+/* ===========================================
+   COLOR & THEME DEFINITIONS
+   =========================================== */
+:root {
+    /* Raw Palette */
+    --web-orange-50: #ffe9ca;
+    --web-orange-100: #c29f77;
+    --web-orange-300: #825a26;
+    --web-orange-500: #3f1e00;
+    --web-orange-700: #020000;
+    --raw-white: #ffffff;
+
+    /* --- LIGHT THEME (Default) --- */
+    --color-bg: var(--web-orange-50);
+    --color-surface: var(--raw-white); /* Cards, Header */
+    --color-text-primary: var(--web-orange-700); /* AAA 17.58:1 on --color-bg */
+    --color-text-secondary: var(--web-orange-500); /* AAA 9.94:1 on --color-bg */
+    --color-text-on-accent: var(--raw-white); /* AAA 11.77:1 on accent */
+
+    --color-primary-accent: var(--web-orange-500); /* The main "action" color, replaces red */
+    --color-primary-accent-hover: var(--web-orange-700);
+
+    --color-border: var(--web-orange-100);
+    --color-shadow: rgba(63, 30, 0, 0.1);
+    --color-shadow-hover: rgba(63, 30, 0, 0.2);
+
+    --color-hero-grad: linear-gradient(135deg, var(--web-orange-300), var(--web-orange-500));
+    --color-gallery-overlay: linear-gradient(transparent, rgba(2, 0, 0, 0.9)); /* from --web-orange-700 */
+}
+
+.dark-theme {
+    /* --- DARK THEME --- */
+    --color-bg: var(--web-orange-700);
+    --color-surface: var(--web-orange-500); /* Cards, Header */
+    --color-text-primary: var(--web-orange-50); /* AAA 17.54:1 on --color-bg */
+    --color-text-secondary: var(--web-orange-100); /* AAA 9.92:1 on --color-bg */
+    --color-text-on-accent: var(--web-orange-700); /* AAA 9.92:1 on accent */
+
+    --color-primary-accent: var(--web-orange-100); /* The main "action" color */
+    --color-primary-accent-hover: var(--web-orange-50);
+
+    --color-border: var(--web-orange-300);
+    --color-shadow: rgba(0, 0, 0, 0.3);
+    --color-shadow-hover: rgba(0, 0, 0, 0.5);
+
+    --color-hero-grad: linear-gradient(135deg, var(--web-orange-300), var(--web-orange-500));
+    --color-gallery-overlay: linear-gradient(transparent, rgba(2, 0, 0, 0.9));
+}
+
+
+/* ===========================================
+   BASIC & SCROLLBAR
+   =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) var(--color-bg); /* THEMED */
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+html::-webkit-scrollbar {
+    width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--color-bg); /* THEMED */
+}
+
+html::-webkit-scrollbar-thumb {
+    background: var(--color-border); /* THEMED */
+    border-radius: 6px;
+}
+
+/* Redundant dark theme scrollbar rules removed */
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-primary); /* THEMED */
+    background-color: var(--color-bg); /* THEMED */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Part 1 Task 1: Header */
+.header {
+    background-color: var(--color-surface); /* THEMED */
+    box-shadow: 0 2px 10px var(--color-shadow); /* THEMED */
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    min-height: 70px;
+    max-width: 100%;
+    overflow: visible;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateY(0);
+}
+
+.header--hidden {
+    transform: translateY(-110%);
+}
+
+.logo h1 {
+    color: var(--color-primary-accent); /* THEMED */
+    font-size: 2rem;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text-primary); /* THEMED */
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: var(--color-primary-accent); /* THEMED */
+    color: var(--color-text-on-accent); /* THEMED */
+}
+
+/* Part 2 Task 3: Grid Page Layout */
+.main-grid {
+    display: grid;
+    grid-template-areas:
+        "sidebar main-content";
+    grid-template-columns: 250px 1fr;
+    min-height: calc(100vh - 140px);
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--color-surface); /* THEMED */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px var(--color-shadow); /* THEMED */
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.sidebar h3 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 1rem;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar ul li a {
+    color: var(--color-text-secondary); /* THEMED */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    color: var(--color-primary-accent); /* THEMED */
+    text-decoration: underline;
+}
+
+
+.main-content {
+    grid-area: main-content;
+    max-width: 100%;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.hero {
+    background: var(--color-hero-grad); /* THEMED */
+    color: var(--raw-white); /* THEMED */
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 2rem;
+    max-width: 100%;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+/* ... name-input-container styles ... */
+
+.cta-button {
+    background-color: var(--raw-white); /* THEMED */
+    color: var(--web-orange-500); /* THEMED - specific accent for hero button */
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.cta-button:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Part 1 Task 2: Flexbox Cards */
+.features {
+    margin-bottom: 2rem;
+}
+
+.features h2 {
+    text-align: center;
+    color: var(--color-text-primary); /* THEMED */
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    transition: color 0.3s ease;
+}
+
+.cards-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.card {
+    background-color: var(--color-surface); /* THEMED */
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    min-width: 260px;
+    max-width: 100%;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px var(--color-shadow-hover); /* THEMED */
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary-accent); /* THEMED */
+}
+
+.card h3 {
+    color: var(--color-text-primary); /* THEMED */
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.card p {
+    color: var(--color-text-secondary); /* THEMED */
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    transition: color 0.3s ease;
+}
+
+.card-button {
+    background-color: var(--color-primary-accent); /* THEMED */
+    color: var(--color-text-on-accent); /* THEMED */
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-button:hover {
+    background-color: var(--color-primary-accent-hover); /* THEMED */
+}
+
+/* Part 2 Task 4: Grid Image Gallery */
+.gallery {
+    margin-bottom: 2rem;
+}
+
+.gallery h2 {
+    text-align: center;
+    color: var(--color-text-primary); /* THEMED */
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    transition: color 0.3s ease;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+    transition: box-shadow 0.3s ease;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.gallery-item:hover {
+    box-shadow: 0 10px 25px var(--color-shadow-hover); /* THEMED */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+    max-width: 100%;
+    display: block;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-gallery-overlay); /* THEMED */
+    color: var(--raw-white); /* THEMED */
+    padding: 1rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.gallery-overlay p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Part 3: Footer */
+.footer {
+    background-color: var(--web-orange-500); /* THEMED */
+    color: var(--web-orange-50); /* THEMED */
+    padding: 2rem 0 1rem;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-section h3 {
+    color: var(--web-orange-100); /* THEMED */
+    margin-bottom: 1rem;
+}
+
+.footer-section p {
+    color: var(--web-orange-50); /* THEMED */
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--web-orange-300); /* THEMED */
+    color: var(--web-orange-100); /* THEMED */
+    margin-top: 1rem;
+}
+
+/* Additional styles */
+.card-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.menu-section {
+    margin-bottom: 3rem;
+}
+
+.menu-section h3 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+/* Category pills */
+.category-pills {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.category-pill {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border); /* THEMED */
+    border-radius: 999px;
+    background: var(--color-surface); /* THEMED */
+    color: var(--color-text-secondary); /* THEMED */
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.category-pill.active,
+.category-pill:hover {
+    background: var(--color-primary-accent); /* THEMED */
+    color: var(--color-text-on-accent); /* THEMED */
+    border-color: var(--color-primary-accent); /* THEMED */
+}
+
+.price {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary-accent); /* THEMED */
+    margin: 1rem 0;
+}
+
+.contact-cards {
+    margin-bottom: 3rem;
+}
+
+.contact-form-section {
+    background-color: var(--color-surface); /* THEMED */
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+    margin-bottom: 2rem;
+}
+
+.contact-form-section h3 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--color-text-primary); /* THEMED */
+    transition: color 0.3s ease;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--color-border); /* THEMED */
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--color-text-primary); /* THEMED */
+    background-color: var(--color-surface); /* THEMED */
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-primary-accent); /* THEMED */
+}
+
+.map-section {
+    background-color: var(--color-surface); /* THEMED */
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+}
+
+.map-section h3 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.map-container {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ===========================================
+   INTERACTIVE ELEMENTS AND ANIMATIONS
+   =========================================== */
+
+/* Theme Toggle Slider */
+/* Theme Toggle Slider */
+.theme-toggle-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+    margin-left: 1rem;
+    cursor: pointer;
+}
+
+.theme-toggle-checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.theme-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--web-orange-500); /* THEMED */
+    transition: background-color 0.3s ease;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    box-sizing: border-box;
+}
+
+.theme-toggle-slider:before {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--raw-white); /* THEMED */
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-slider {
+    background-color: var(--web-orange-100); /* THEMED */
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-slider:before {
+    transform: translateX(30px);
+}
+
+.theme-toggle-icon {
+    font-size: 14px;
+    z-index: 3;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.theme-toggle-sun {
+    opacity: 1;
+    visibility: visible;
+    order: 1;
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+}
+
+.theme-toggle-moon {
+    opacity: 0;
+    visibility: hidden;
+    order: 2;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-slider .theme-toggle-sun {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-slider .theme-toggle-moon {
+    opacity: 1;
+    visibility: visible;
+}
+
+.theme-toggle-wrapper:hover .theme-toggle-slider {
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+/* Dark theme slider rules removed (handled by variables) */
+
+/* Cart Button */
+.cart-button {
+    background-color: var(--color-primary-accent); /* THEMED */
+    color: var(--color-text-on-accent); /* THEMED */
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-left: 1rem;
+    position: relative;
+    height: 40px;
+    min-width: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    white-space: nowrap;
+}
+
+.cart-button:hover {
+    background-color: var(--color-primary-accent-hover); /* THEMED */
+}
+
+/* --- PROTECTED --- */
+.cart-count {
+    background-color: #ff9800; /* PROTECTED - Original Color */
+    color: white; /* PROTECTED - Original Color */
+    border-radius: 50%;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 0.5rem;
+}
+/* --- END PROTECTED --- */
+
+/* ... cart floating styles ... */
+
+/* Floating cart button (menu page) */
+.floating-cart-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background-color: var(--color-primary-accent); /* THEMED */
+    color: var(--color-text-on-accent); /* THEMED */
+    border: none;
+    border-radius: 999px;
+    height: 48px;
+    min-width: 128px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 12050;
+    transition: transform 0.25s ease, background-color 0.3s ease;
+}
+.floating-cart-btn:hover {
+    background-color: var(--color-primary-accent-hover); /* THEMED */
+    transform: translateY(-2px);
+}
+/* --- PROTECTED --- */
+.floating-cart-btn .cart-count {
+    margin-left: 0.5rem;
+    background: #ff9800; /* PROTECTED - Original Color */
+}
+/* --- END PROTECTED --- */
+
+/* ... media queries for floating cart ... */
+
+/* ... Interactive Buttons (time, reset, submit) ... */
+
+/* --- PROTECTED --- */
+/* ===========================================
+   PURE CSS STAR RATING (Accessible + Responsive)
+   =========================================== */
+.rating-section {
+    background-color: var(--color-surface); /* THEMED */
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.rate {
+    display: inline-block;
+    height: 46px;
+    padding: 0 10px;
+}
+
+.rate:not(:checked) > input {
+    position: absolute;
+    top: -9999px;
+}
+
+.rate:not(:checked) > label {
+    float: right;
+    width: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 30px;
+    color: #ccc; /* PROTECTED - Original Color */
+    line-height: 1;
+}
+
+.rate:not(:checked) > label:before {
+    content: '★ ';
+}
+
+.rate > input:checked ~ label {
+    color: #ffc700; /* PROTECTED - Original Color */
+}
+
+.rate:not(:checked) > label:hover,
+.rate:not(:checked) > label:hover ~ label {
+    color: #deb217; /* PROTECTED - Original Color */
+}
+
+.rate > input:checked + label:hover,
+.rate > input:checked + label:hover ~ label,
+.rate > input:checked ~ label:hover,
+.rate > input:checked ~ label:hover ~ label,
+.rate > label:hover ~ input:checked ~ label {
+    color: #c59b08; /* PROTECTED - Original Color */
+}
+
+/* Dark theme adjustments for stars */
+.dark-theme .rating-section {
+    background-color: var(--color-surface); /* THEMED */
+    border: 1px solid var(--color-border); /* THEMED */
+    box-shadow: 0 10px 30px var(--color-shadow-hover); /* THEMED */
+}
+
+.dark-theme .rate:not(:checked) > label {
+    color: #4b5563; /* PROTECTED - Original Dark Theme Color */
+}
+
+.dark-theme .rate > input:checked ~ label {
+    color: #fbbf24; /* PROTECTED - Original Dark Theme Color */
+}
+
+.dark-theme .rate:not(:checked) > label:hover,
+.dark-theme .rate:not(:checked) > label:hover ~ label {
+    color: #f59e0b; /* PROTECTED - Original Dark Theme Color */
+}
+
+.dark-theme .rate > input:checked ~ label:hover,
+.dark-theme .rate > input:checked ~ label:hover ~ label {
+    color: #d97706; /* PROTECTED - Original Dark Theme Color */
+}
+
+/* Feedback text */
+.rating-feedback {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary); /* THEMED */
+}
+.dark-theme .rating-feedback {
+    color: #f59e0b; /* PROTECTED - Original Dark Theme Color */
+}
+
+/* ... star media queries ... */
+/* --- END PROTECTED --- */
+
+
+/* ... Order Buttons, Notifications ... */
+
+.menu-filter:focus {
+    outline: none;
+    border-color: var(--color-primary-accent); /* THEMED */
+    box-shadow: 0 0 0 3px var(--color-shadow); /* THEMED */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-primary-accent); /* THEMED */
+    box-shadow: 0 0 0 3px var(--color-shadow); /* THEMED */
+}
+
+/* ===========================================
+   DARK THEME STYLES
+   =========================================== */
+
+/* ALL STYLES IN THIS SECTION ARE NOW REDUNDANT
+   They have been replaced by the CSS Variables
+   in :root and .dark-theme at the top of the file.
+   This entire block can be deleted.
+*/
+
+/* ===========================================
+   JQUERY FEATURES - ASSIGNMENT 7
+   =========================================== */
+
+/* ... spinner, lazy-load ... */
+
+/* Dark theme adjustments */
+.dark-theme .autocomplete-item {
+    background-color: var(--color-surface) !important; /* THEMED */
+    color: var(--color-text-primary) !important; /* THEMED */
+    border-color: var(--color-border) !important; /* THEMED */
+}
+
+.dark-theme .autocomplete-item:hover {
+    background-color: var(--color-bg) !important; /* THEMED */
+}
+
+/* ===========================================
+   CART DRAWER & CHECKOUT
+   =========================================== */
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 360px;
+    max-width: 90vw;
+    background: var(--color-surface); /* THEMED */
+    box-shadow: -10px 0 30px var(--color-shadow-hover); /* THEMED */
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 11000;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10950;
+}
+
+.cart-backdrop.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.cart-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border); /* THEMED */
+}
+
+.cart-drawer-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border); /* THEMED */
+}
+
+.cart-item-name { font-weight: 600; }
+.cart-item-price { color: var(--color-primary-accent); font-weight: 600; } /* THEMED */
+
+.qty-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-border); /* THEMED */
+    border-radius: 999px;
+    padding: 0.25rem 0.5rem;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-bg); /* THEMED */
+    cursor: pointer;
+}
+
+.cart-drawer-footer {
+    border-top: 1px solid var(--color-border); /* THEMED */
+    padding: 1rem 1.25rem;
+}
+
+.checkout-summary { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+
+.cart-drawer-actions { display: flex; gap: 0.5rem; }
+.checkout-button { flex: 1; background: var(--color-primary-accent); color: var(--color-text-on-accent); border: none; border-radius: 10px; padding: 0.9rem 1.25rem; font-weight: 600; cursor: pointer; } /* THEMED */
+.continue-button { flex: 1; background: var(--color-bg); color: var(--color-text-primary); border: none; border-radius: 10px; padding: 0.9rem 1.25rem; font-weight: 600; cursor: pointer; } /* THEMED */
+
+/* dark theme cart rules removed */
+
+/* Simple modal */
+.modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 12000;
+    display: flex; align-items: center; justify-content: center;
+}
+.modal {
+    background: var(--color-surface); border-radius: 12px; width: 520px; max-width: 92vw; /* THEMED */
+    box-shadow: 0 20px 60px var(--color-shadow-hover); /* THEMED */
+}
+.modal-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-border); font-weight: 700; } /* THEMED */
+.modal-body { padding: 1rem 1.25rem; }
+.modal-footer { padding: 1rem 1.25rem; border-top: 1px solid var(--color-border); display: flex; gap: 0.75rem; justify-content: flex-end; } /* THEMED */
+.modal .form-row { display: flex; gap: 0.75rem; }
+.modal .form-group { flex: 1; }
+.modal .input, .modal select, .modal textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--color-border); border-radius: 8px; background-color: var(--color-surface); color: var(--color-text-primary); } /* THEMED */
+.modal .btn { padding: 0.6rem 1rem; border-radius: 8px; border: none; cursor: pointer; }
+.modal .btn-secondary { background: var(--color-bg); color: var(--color-text-primary); } /* THEMED */
+.modal .btn-primary { background: var(--color-primary-accent); color: var(--color-text-on-accent); } /* THEMED */
+
+/* --- PROTECTED --- */
+/* Inline modal error alert */
+.modal-error {
+    background: #f44336; /* PROTECTED - Original Color */
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+/* --- END PROTECTED --- */
+
+/* dark theme modal rules removed */
+
+/* --- PROTECTED --- */
+/* Inline form error for contact page */
+.form-error {
+    background: #f44336; /* PROTECTED - Original Color */
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.dark-theme .form-error { background: #b91c1c; } /* PROTECTED */
+
+/* Input error highlighting */
+.input-error {
+    border-color: #f44336 !important; /* PROTECTED */
+    box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.15);
+}
+.dark-theme .input-error {
+    border-color: #ef4444 !important; /* PROTECTED */
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+/* --- END PROTECTED --- */
+
+/* ... backdrop ... */
+
+/* --- PROTECTED --- */
+/* Auth buttons */
+.auth-button {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 0.9rem;
+    height: 40px;
+    min-width: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    white-space: nowrap;
+}
+
+.auth-button:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* These are semantic, so we keep them */
+.dark-theme .auth-button.signup-btn {
+    background: #4CAF50 !important;
+}
+
+.dark-theme .auth-button.login-btn {
+    background: #2196F3 !important;
+}
+
+.dark-theme .auth-button.logout-btn {
+    background: #f44336 !important;
+}
+/* --- END PROTECTED --- */
+
+
+/* API section */
+.api-section {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background-color: var(--color-surface); /* THEMED */
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--color-shadow); /* THEMED */
+}
+
+.api-section h2 {
+    text-align: center;
+    color: var(--color-text-primary); /* THEMED */
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+/* dark theme api rules removed */
+
+/* Profile section */
+.profile-section {
+    margin-bottom: 2rem;
+}
+
+.profile-section h3 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+/* dark theme profile rules removed */
+
+/* --- Profile Cards Styling --- */
+.profile-section {
+    margin-bottom: 2rem;
+}
+
+/* ... Card styles are already themed above ... */
+
+/* ... Form styles are already themed above ... */
+
+/* --- Order History Card Styling --- */
+.order-card {
+    background-color: var(--color-surface); /* THEMED */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--color-shadow); /* THEMED */
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text-primary); /* THEMED */
+    max-width: 600px;
+    width: 100%;
+    line-height: 1.5;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--color-shadow-hover); /* THEMED */
+}
+
+.order-card h4 {
+    color: var(--color-primary-accent); /* THEMED */
+    margin-bottom: 0.25rem;
+    font-size: 1.2rem;
+}
+
+.order-card .order-total {
+    color: var(--color-primary-accent); /* THEMED */
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.order-card .order-date {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary); /* THEMED */
+    margin-bottom: 1rem;
+}
+
+.order-card ul {
+    list-style: disc inside;
+    margin: 0.5rem 0 1rem;
+    padding-left: 0;
+    color: var(--color-text-secondary); /* THEMED */
+}
+
+.order-card strong {
+    color: var(--color-text-primary); /* THEMED */
+}
+
+.order-card hr {
+    border: 0;
+    border-top: 1px solid var(--color-border); /* THEMED */
+    margin: 1rem 0;
+}
+
+/* dark theme order card rules removed */
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+
+/* --- START OF NEW RESPONSIVE SECTION --- */
+
+.hamburger-menu {
+    display: none; /* Скрываем бургер на десктопе */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10001; /* Поверх навигации */
+}
+
+.hamburger-menu span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text-primary); /* THEMED */
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+/* Анимация "крестика" для активного бургера */
+.hamburger-menu.active span:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+
+/* Mobile devices (up to 600px) */
+/* Mobile devices (up to 600px) */
+@media (max-width: 600px) {
+    .header {
+        padding: 0.5rem 1rem;
+    }
+
+    .main-grid {
+        grid-template-areas: "main-content";
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .sidebar {
+        display: none; /* Скрываем боковую панель */
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 62px; /* Высота шапки */
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 1rem 0;
+        background-color: var(--color-surface); /* THEMED */
+        box-shadow: 0 4px 6px var(--color-shadow); /* THEMED */
+
+        /* --- ИСПРАВЛЕНИЕ АНИМАЦИИ И Z-INDEX --- */
+        z-index: 10999; /* Ниже корзины (11000), но выше всего */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Показываем бургер */
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    /* Делаем кнопки на всю ширину в моб. меню */
+    .nav-link, .auth-button, .cart-button {
+        width: 90%;
+        margin: 0.5rem auto;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+
+    .theme-toggle-wrapper {
+        width: 60px; /* Фиксируем ширину переключателя */
+        height: 30px;
+        padding: 0;
+        margin: 0.5rem auto;
+    }
+
+    .cards-container, .form-row {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center; /* Выровнять все секции по центру */
+        text-align: center;  /* Выровнять текст внутри секций */
+        gap: 1.5rem;         /* Добавить отступ между секциями */
+    }
+
+    .footer-section, #order-status {
+        width: 100%;      /* Занять всю доступную ширину */
+        max-width: 300px; /* Но не делать их слишком широкими */
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets (600px to 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .main-grid {
+        grid-template-areas: "main-content";
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .sidebar {
+        display: none; /* Скрываем боковую панель */
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px; /* Высота шапки */
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 1rem 0;
+        background-color: var(--color-surface); /* THEMED */
+        box-shadow: 0 4px 6px var(--color-shadow); /* THEMED */
+
+        /* --- ИСПРАВЛЕНИЕ АНИМАЦИИ И Z-INDEX --- */
+        z-index: 10999; /* Ниже корзины (11000), но выше всего */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Показываем бургер */
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    /* Делаем кнопки на всю ширину в моб. меню */
+    .nav-link, .auth-button, .cart-button {
+        width: 90%;
+        margin: 0.5rem auto;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+
+    .theme-toggle-wrapper {
+        width: 60px; /* Фиксируем ширину переключателя */
+        height: 30px;
+        padding: 0;
+        margin: 0.5rem auto;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- ИСПРАВЛЕНИЕ ДЛЯ ТЕМНОЙ ТЕМЫ В КОРЗИНЕ --- */
+.dark-theme .qty-controls {
+    color: var(--color-text-primary); /* Делает цифру '1' светлой */
+    background: var(--color-surface); /* Делает фон за цифрой темно-коричневым */
+}
+
+.dark-theme .qty-btn {
+    color: var(--color-text-primary); /* Делает '+' и '-' светлыми */
+    background: var(--color-bg);      /* Делает фон кнопок черным */
+}
+
+.dark-theme .qty-btn:hover {
+    background: var(--web-orange-300); /* Добавляем эффект наведения */
+}

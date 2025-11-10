@@ -1,0 +1,269 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bobo Pizza - Interactive Experience</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+        <!-- jQuery CDN -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    </head>
+    <!--
+    This HTML file demonstrates the complete Flexbox + Grid assignment:
+    - Part 1 Task 1: Header with Flexbox navigation (logo + links)
+    - Part 1 Task 2: Three cards in a row using Flexbox
+    - Part 2 Task 3: Grid layout with sidebar and main content
+    - Part 2 Task 4: Image gallery using CSS Grid
+    - Part 3: Combined Flexbox and Grid for a complete website
+    -->
+    <body>
+        <!-- Part 1 Task 1: I created a header with logo on the left and navigation links on the right using Flexbox -->
+        <header class="header">
+            <div class="logo">
+                <h1>🍕 Bobo Pizza</h1>
+            </div>
+            <button class="hamburger-menu" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="profile.html" class="nav-link profile-link" style="display: none;">Profile</a>
+                <button class="auth-button signup-btn" style="display: inline-block; background: #4CAF50; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Sign Up</button>
+                <button class="auth-button login-btn" style="display: inline-block; background: #2196F3; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Log In</button>
+                <button class="auth-button logout-btn" style="display: none; background: #f44336; color: white; border: none; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-weight: 500; margin-left: 0.5rem;">Log Out</button>
+                <label class="theme-toggle-wrapper" aria-label="Toggle theme">
+                    <input type="checkbox" class="theme-toggle-checkbox" aria-label="Theme toggle">
+                    <span class="theme-toggle-slider">
+                        <span class="theme-toggle-icon theme-toggle-sun">☀️</span>
+                        <span class="theme-toggle-icon theme-toggle-moon">🌙</span>
+                    </span>
+                </label>
+                <button class="cart-button" aria-label="Shopping cart">
+                    🛒 Cart <span class="cart-count" style="display: none;">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Part 2 Task 3: I set up the main page layout using CSS Grid with sidebar and main content areas -->
+        <div class="main-grid">
+            <!-- This sidebar is positioned on the left side using Grid areas as required in the assignment -->
+            <aside class="sidebar" role="complementary" aria-label="Quick navigation">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#pizzas">Why Choose Us</a></li>
+                    <li><a href="#drinks">Our Gallery</a></li>
+                    <li><a href="#about">Contact Info</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main content area takes up the remaining space on the right side of the Grid layout -->
+            <main class="main-content">
+                <!-- This is just a nice welcome section to make the website look complete and engaging -->
+                <section class="hero">
+                    <h2>Delicious Pizza Delivered Fast!</h2>
+                    <p>Fresh ingredients, authentic recipes, and lightning-fast delivery.</p>
+					<div class="greeting" style="opacity: 1; transition: opacity 0.5s ease;">Welcome to Bobo Pizza!</div>
+                    <button class="cta-button" aria-label="Order pizza now" onclick="window.location.href='menu.html'">
+                        Order Now
+                      </button>                                          
+                </section>
+
+                <!-- Part 1 Task 2: I created three cards in a row using Flexbox with equal heights and hover effects -->
+                <section id="pizzas" class="features">
+                    <h2>Why Choose Us?</h2>
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon">🚀</div>
+                            <h3>Fast Delivery</h3>
+                            <p>30 minutes or less!</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">🥘</div>
+                            <h3>Fresh Ingredients</h3>
+                            <p>Only the best quality!</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">💯</div>
+                            <h3>100% Satisfaction</h3>
+                            <p>We guarantee it!</p>
+                        </div>
+                    </div>
+                </section>
+
+				<!-- Rating Section (Pure CSS) -->
+                <section class="rating-section">
+                    <h2>Rate Our Service</h2>
+                    <div class="rate" role="radiogroup" aria-label="Rate our service from 1 to 5 stars">
+                      <input type="radio" id="star5" name="rate" value="5" />
+                      <label for="star5" title="5 stars">★</label>
+                      <input type="radio" id="star4" name="rate" value="4" />
+                      <label for="star4" title="4 stars">★</label>
+                      <input type="radio" id="star3" name="rate" value="3" />
+                      <label for="star3" title="3 stars">★</label>
+                      <input type="radio" id="star2" name="rate" value="2" />
+                      <label for="star2" title="2 stars">★</label>
+                      <input type="radio" id="star1" name="rate" value="1" />
+                      <label for="star1" title="1 star">★</label>
+                    </div>
+                    <div class="rating-feedback" aria-live="polite"></div>
+                  </section>
+                  
+                <!-- Part 2 Task 4: I created an image gallery using CSS Grid with hover overlay effects as required -->
+                <section id="drinks" class="gallery">
+                    <h2>Our Gallery</h2>
+                    <div class="main-gallery-image-container" style="text-align: center; margin-bottom: 2rem;">
+                        <img src="assets/picture/pizza-margherita.jpg" alt="Main Gallery Image" class="main-gallery-image" style="max-width: 400px; height: 300px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                    </div>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="assets/picture/pizza-margherita.jpg" alt="Margherita Pizza">
+                            <div class="gallery-overlay">
+                                <h4>Margherita</h4>
+                                <p>Classic tomato & mozzarella</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/picture/pizza-pepperoni.jpg" alt="Pepperoni Pizza">
+                            <div class="gallery-overlay">
+                                <h4>Pepperoni</h4>
+                                <p>Spicy & delicious</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/picture/pizza-bbq.jpg" alt="BBQ Pizza">
+                            <div class="gallery-overlay">
+                                <h4>BBQ Chicken</h4>
+                                <p>Grilled perfection</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/picture/menu-supreme.jpg" alt="Supreme Pizza">
+                            <div class="gallery-overlay">
+                                <h4>Supreme</h4>
+                                <p>Loaded with toppings</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/picture/drink-cola.jpg" alt="Coca Cola">
+                            <div class="gallery-overlay">
+                                <h4>Coca Cola</h4>
+                                <p>Refreshing drink</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="assets/picture/drink-orange.jpg" alt="Orange Juice">
+                            <div class="gallery-overlay">
+                                <h4>Orange Juice</h4>
+                                <p>Fresh & natural</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Part 3: Footer spans across the bottom of the page to complete the website structure -->
+        <footer id="about" class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Bobo Pizza</h3>
+                    <p>Delicious pizza fast delivery</p>
+                </div>
+                <div id="order-status" style="font-family: sans-serif; font-size: 18px; text-align: center; padding: 10px;">
+                    <span id="time"></span><br>
+                    <span id="status"></span>
+                </div>
+
+                <script>
+                    function updateAstanaTime() {
+                        const timeElement = document.getElementById("time");
+                        const statusElement = document.getElementById("status");
+
+                        // Get current time in Astana
+                        const now = new Date();
+                        const astanaTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Almaty" }));
+
+                        const hours = astanaTime.getHours().toString().padStart(2, '0');
+                        const minutes = astanaTime.getMinutes().toString().padStart(2, '0');
+                        const seconds = astanaTime.getSeconds().toString().padStart(2, '0');
+
+                        timeElement.textContent = `Current time in Astana: ${hours}:${minutes}:${seconds}`;
+
+                        // Show order availability message
+                        if (hours >= 8 && hours < 20) {
+                            statusElement.textContent = "🟢 We’re ready to take your order!";
+                            statusElement.style.color = "green";
+                        } else {
+                            statusElement.textContent = "🔴 Unfortunately, we can’t take orders right now.";
+                            statusElement.style.color = "red";
+                        }
+                    }
+
+                    // Update every second
+                    setInterval(updateAstanaTime, 1000);
+
+                    // Run immediately on load
+                    updateAstanaTime();
+                </script>
+                <div class="footer-section">
+                    <h3>Team Member</h3>
+                    <p>Balakarev Sergey</p>
+                    <p>Urynbassar Mansur</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📞 <a href="tel:+77770090909" style="color: inherit; text-decoration: underline;">8 777 009 09 09</a></p>
+                    <p>📧 <a href="mailto:bobopizza@gmail.com" style="color: inherit; text-decoration: underline;">bobopizza@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Bobo Pizza</p>
+            </div>
+        </footer>
+
+        <!-- Cart Drawer (shared) -->
+        <div class="cart-drawer" id="cart-drawer" aria-hidden="true">
+            <div class="cart-drawer-header">
+                <div style="font-weight:700">Your Cart</div>
+                <button class="cart-close" aria-label="Close cart" style="background:none;border:none;font-size:1.2rem;cursor:pointer">✕</button>
+            </div>
+            <div class="cart-drawer-body">
+                <div id="cart-items"></div>
+            </div>
+            <div class="cart-drawer-footer">
+                <div class="checkout-summary"><span>Subtotal</span><span class="cart-subtotal">$0.00</span></div>
+                <div class="cart-drawer-actions">
+                    <button class="continue-button" id="continue-shopping">Continue Shopping</button>
+                    <button class="checkout-button" id="checkout-button">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Include JavaScript files -->
+        <!-- Vanilla core modules -->
+        <script src="assets/js/core-utils.js"></script>
+		<script src="assets/js/core-theme.js"></script>
+		<script src="assets/js/core-rating.js"></script>
+        <script src="assets/js/core-gallery.js"></script>
+        <script src="assets/js/core-menu.js"></script>
+        <script src="assets/js/core-accessibility.js"></script>
+        <script src="assets/js/core-contact.js"></script>
+        <script src="assets/js/core-data.js"></script>
+        <script src="assets/js/core-auth.js"></script>
+        <script src="assets/js/core-profile.js"></script>
+        <script src="assets/js/core-form-validation.js"></script>
+        <script src="assets/js/core-api.js"></script>
+        <script src="assets/js/core-init.js"></script>
+
+        <!-- jQuery features -->
+        <script src="assets/js/jquery-search.js"></script>
+        <script src="assets/js/jquery-ux.js"></script>
+        <script src="assets/js/jquery-clipboard-lazy.js"></script>
+        <script src="assets/js/jquery-core.js"></script>
+    </body>
+    </html>
